@@ -7,16 +7,14 @@ class Solution:
     def pairSum(self, head: ListNode | None) -> int:
         l = []
         temp = head
-        maxx = m = 0
+        m = 0
         while temp:
             l.append(temp.val)
             temp = temp.next
         k = l[::-1]
         
         for i in range(len(l)//2):
-            maxx = l[i] + k[i]
-
-            m = max(maxx,m)
+            m = max(m,l[i] + k[i])
 
 
         return m
